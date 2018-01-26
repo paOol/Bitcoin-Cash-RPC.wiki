@@ -14,7 +14,7 @@ Notice that they are both callback functions, keep your code asynchronous, so do
         })
       }, 60000) // 60.000 = 1 min
 
-[models/transactions.js]
+[models/transactions.js] - updateAll()
 -----------------------------------------------------------------
 	transaction.updateAll = (cb) => {
 		app.crypto.litecoin.cmd([{
@@ -39,10 +39,8 @@ Notice that they are both callback functions, keep your code asynchronous, so do
 
 Now it's time to pass our transaction ID from our received transaction into our database.  How about send an email notification, and a real time socket notification to the front end as well?
 
-**transaction.add function**
+[models/transactions.js] - add()
 ----------------------------------------------------------------
-
-
 	transaction.add = (tx_id, crypto,  cb) => {
 		require('async').waterfall([
 		  (done) => {
