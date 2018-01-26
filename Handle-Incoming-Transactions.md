@@ -37,13 +37,10 @@ Notice that they are both callback functions, keep your code asynchronous, so do
 		return cb()
 	}
 
-
-**transaction.add function**
--------------------------------------------------
 Now it's time to pass our transaction ID from our received transaction into our database.  How about send an email notification, and a real time socket notification to the front end as well?
 
-
-`
+**transaction.add function**
+----------------------------------------------------------------
 transaction.add = (tx_id, crypto,  cb) => {
 	require('async').waterfall([
 	  (done) => {
@@ -181,4 +178,3 @@ transaction.add = (tx_id, crypto,  cb) => {
 		return cb(user_rec.id)
 	}, 1)
 }
-`
