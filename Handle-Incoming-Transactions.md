@@ -1,7 +1,15 @@
 This is a scenario that we are all faced with.  How do you handle/receive incoming payments to your full node?
 
-Always have listener running and check it every x number of minutes...
-I personally set mine to one minute.  All we are doing is calling the **listtransactions** RPC command and 
+
+First of all, we want everything in real time!  So edit your bitcoin.conf file and add this
+
+bitcoin.conf
+---------------------------------------------------------------------
+`walletnotify=curl http://www.yoursite.io/transactions/add/bch/%s`
+
+The %s passed the transaction ID of the incoming transaction to the URL so we can immediately add the transaction to the database and start updating confirmations.
+
+Always have a listener running and check it every x number of minutes.  I personally set mine to one minute.  All we are doing is calling the **listtransactions** RPC command and 
 looking for the "receive" value in the category attribute that is returned in the JSON block. 
 I've also included a Litecoin RPC library as well to illustrate how to add any number of cryptocurrencies to the mix.
 Notice that they are both callback functions, keep your code asynchronous, so don't wait for one listTransaction iteration to complete and then start the next.  Start them all at once!  When a transaction is found as in `if(trans.category == 'receive')`, then `transaction.add(trans.txid, '[crypto]', () => { })` is called.
