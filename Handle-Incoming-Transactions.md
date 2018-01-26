@@ -45,7 +45,7 @@ Notice that they are both callback functions, keep your code asynchronous, so do
 		return cb()
 	}
 
-Now it's time to pass our transaction ID from our received transaction into our database.  How about send an email notification, and a real time socket notification to the front end as well?
+Now it's time to pass our transaction ID from our received transaction into our database.  How about send an email notification to our customer and a real time socket notification to them as well?
 
 [models/transactions.js] - add()
 ----------------------------------------------------------------
